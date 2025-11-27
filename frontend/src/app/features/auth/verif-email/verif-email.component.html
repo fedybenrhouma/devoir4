@@ -1,0 +1,58 @@
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="auth-container-center">
+        <div class="auth-card-container">
+            <div class="row g-0">
+                <div class="col-lg-5">
+                    <div class="auth-left-panel">
+                        <div class="auth-artwork">
+                            <div class="artwork-icon"><i class="bi bi-envelope-check-fill"></i></div>
+                            <h1 class="artwork-title">Vérification Email</h1>
+                            <p class="artwork-subtitle">Validez votre adresse email pour continuer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="auth-right-panel">
+                        <div class="auth-form-container">
+                            <div class="auth-header">
+                                <div class="auth-logo"><i class="bi bi-shield-check"></i></div>
+                                <h2 class="auth-title">Code de Vérification</h2>
+                                <p class="auth-subtitle">Entrez le code reçu par email</p>
+                            </div>
+
+                            @if(err) {
+                            <div class="alert alert-danger">
+                                <strong>{{err}}</strong>
+                            </div>
+                            }
+
+                            <form (submit)="onValidateEmail()">
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-key"></i> Code de confirmation</label>
+                                    <div class="input-group-custom">
+                                        <i class="input-icon bi bi-key"></i>
+                                        <input type="text" name="code" [(ngModel)]="code" 
+                                               class="form-control-custom" 
+                                               placeholder="Entrez le code à 6 chiffres">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn-primary-custom">
+                                    <i class="bi bi-check-circle"></i> Valider
+                                </button>
+                            </form>
+
+                            <div class="auth-link">
+                                Vous n'avez pas reçu de code ?
+                                <a routerLink="/register">Renvoyer le code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>

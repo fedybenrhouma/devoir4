@@ -1,0 +1,124 @@
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="auth-container-center">
+        <div class="auth-card-container">
+            <div class="row g-0 ">
+                <div class="col-lg-5">
+                    <div class="auth-left-panel">
+                        <div class="auth-artwork">
+                            <div class="artwork-icon"><i class="bi bi-person-plus-fill"></i></div>
+                            <h1 class="artwork-title">Inscription</h1>
+                            <p class="artwork-subtitle">Créez votre compte pour accéder à la plateforme</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="auth-right-panel">
+                        <div class="auth-form-container">
+                            <div class="auth-header">
+                                <div class="auth-logo"><i class="bi bi-person-plus"></i></div>
+                                <h2 class="auth-title">Créer un compte</h2>
+                                <p class="auth-subtitle">Rejoignez-nous dès maintenant</p>
+                            </div>
+
+                            @if(loading) {
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="spinner-border" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </div>
+                            </div>
+                            }
+
+                            @if(err) {
+                            <div class="alert alert-danger">
+                                <strong>{{err}}</strong>
+                            </div>
+                            }
+
+                            <form [formGroup]="myForm" (submit)="onRegister()">
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-person"></i> Nom Utilisateur</label>
+                                    <div class="input-group-custom">
+                                        <i class="input-icon bi bi-person"></i>
+                                        <input type="text" name="username" class="form-control-custom" 
+                                               formControlName="username"
+                                               placeholder="Nom d'utilisateur">
+                                    </div>
+                                    @if (myForm.controls['username'].hasError('required') && 
+                                         myForm.controls['username'].touched) {
+                                    <span class="text-danger">Nom Utilisateur est obligatoire</span>
+                                    }
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-envelope"></i> Email</label>
+                                    <div class="input-group-custom">
+                                        <i class="input-icon bi bi-envelope"></i>
+                                        <input type="text" name="email" class="form-control-custom" 
+                                               formControlName="email"
+                                               placeholder="exemple@email.com">
+                                    </div>
+                                    @if (myForm.controls['email'].hasError('required') && 
+                                         myForm.controls['email'].touched) {
+                                    <span class="text-danger">Email est obligatoire</span>
+                                    }
+                                    @if (myForm.controls['email'].hasError('email') && 
+                                         myForm.controls['email'].touched) {
+                                    <span class="text-danger">Email non valide</span>
+                                    }
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-lock"></i> Mot de passe</label>
+                                    <div class="input-group-custom">
+                                        <i class="input-icon bi bi-lock"></i>
+                                        <input type="password" name="password" class="form-control-custom" 
+                                               formControlName="password"
+                                               placeholder="••••••••">
+                                    </div>
+                                    @if (myForm.controls['password'].hasError('required') && 
+                                         myForm.controls['password'].touched) {
+                                    <span class="text-danger">Mot de passe est obligatoire</span>
+                                    }
+                                    @if (myForm.controls['password'].hasError('minlength') && 
+                                         myForm.controls['password'].touched) {
+                                    <span class="text-danger">Mot de passe doit contenir au moins 6 caractères</span>
+                                    }
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-lock-fill"></i> Confirmer Mot de passe</label>
+                                    <div class="input-group-custom">
+                                        <i class="input-icon bi bi-lock-fill"></i>
+                                        <input type="password" name="confirmPassword" class="form-control-custom"
+                                               formControlName="confirmPassword" placeholder="••••••••">
+                                    </div>
+                                    @if (myForm.controls['confirmPassword'].hasError('required') && 
+                                         myForm.controls['confirmPassword'].touched) {
+                                    <span class="text-danger">Confirmer mot de passe est obligatoire</span>
+                                    }
+                                    @if (myForm.get('confirmPassword')?.touched && 
+                                         myForm.get('confirmPassword')?.value != myForm.get('password')?.value) {
+                                    <span class="text-danger">Le mot de passe confirmé ne correspond pas au mot de passe tapé</span>
+                                    }
+                                </div>
+
+                                <button type="submit" [disabled]="myForm.invalid" class="btn-primary-custom">
+                                    <i class="bi bi-person-check"></i> S'inscrire
+                                </button>
+                            </form>
+
+                          <div class="auth-link">
+                              Vous avez déjà un compte ?
+                              <a routerLink="/login">Se connecter</a>
+                          </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+

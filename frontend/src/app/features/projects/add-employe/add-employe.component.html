@@ -1,0 +1,86 @@
+<div class="container mt-5">
+  <div class="card">
+    <div class="card-header">
+      <h2><i class="bi bi-person-plus"></i> Ajouter un Employé</h2>
+    </div>
+    <div class="card-body">
+      <form #f="ngForm" (ngSubmit)="addEmploye()">
+        <div class="mb-3">
+          <label class="form-label">Nom de l'employé</label>
+          <input
+            type="text"
+            class="form-control"
+            name="nomEmploye"
+            [(ngModel)]="newEmploye.nomEmploye"
+            required
+            #nom="ngModel"
+          />
+          <div *ngIf="nom.invalid && nom.touched" class="text-danger">
+            Le nom est obligatoire
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Poste</label>
+          <input
+            type="text"
+            class="form-control"
+            name="poste"
+            [(ngModel)]="newEmploye.poste"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Date d'embauche</label>
+          <input
+            type="date"
+            class="form-control"
+            name="dateEmbauche"
+            [(ngModel)]="newEmploye.dateEmbauche"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Salaire</label>
+          <input
+            type="text"
+            class="form-control"
+            name="salaire"
+            [(ngModel)]="newEmploye.salaire"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Département</label>
+          <select
+            class="form-control"
+            name="idDepartement"
+            [(ngModel)]="newEmploye.departement"
+            required
+          >
+            <option [ngValue]="undefined">Choisir un département</option>
+            <option *ngFor="let dep of departements" [ngValue]="dep">
+              {{ dep.nomDepartement }}
+            </option>
+          </select>
+        </div>
+
+        <div class="alert alert-danger" *ngIf="message">
+          {{ message }}
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary" [disabled]="f.invalid">
+            <i class="bi bi-check-circle"></i> Ajouter
+          </button>
+          <button type="button" class="btn btn-secondary" routerLink="/employes">
+            <i class="bi bi-x-circle"></i> Annuler
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
